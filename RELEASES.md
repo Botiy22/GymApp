@@ -1,5 +1,17 @@
 # Release versions
 
+## 2.60.0 — 2026-11-23 (build 20261123.1)
+
+Owner: check the app against 14 attacks from a video (type /admin, change the ID in the URL, API key in the browser, edit the price, order -1 items, fake a payment, redeem 100 times, admin at signup, guess the login code, prompt-inject the AI, script in the username, upload a non-photo, .env in Git, query the database).
+
+Checked on the live project with read-only queries in rolled-back transactions as a made-up signed-in user: every diary row of others is invisible (0 rows), updates/deletes of others change 0 rows, inserting a row for someone else is refused by RLS, social tables cannot be read directly, `admin_user_directory` is denied, a stranger's profile/activity/review by ID returns `profile_private`, `<script>` as username returns `invalid_username`. Server CHECK constraints accept only base64 JPEG/WebP/PNG data URLs with size caps for avatars, covers, posts and thumbnails (no SVG, no storage buckets). Whole git history scanned: no secret keys; `js/config.js` holds only the publishable key; `/.env` and `/admin` are 404 on the site. No payments, prices, orders or coupons exist. AI uses the user's own key and data, replies are escaped and cannot act without the user confirming. The content security policy (`script-src 'self'`) blocks inline handlers even if escaping failed.
+
+New `tests/test_security_injection.py`: plants a hostile HTML/script value in own data, friends, leaderboard, posts, stories, highlights, reviews, shared routines, AI replies and an imported backup, clicks through 450 random steps and fails on any injected element, script run or CSP script violation. Passing.
+
+Fixes: backup import refuses files over 20 MB before reading. `migrations/20261123_security_hardening.sql` removes TRUNCATE/TRIGGER/REFERENCES on `userdata` from browser roles (TRUNCATE ignores RLS; not reachable through the web API, defence in depth), verified in PGlite by `tests/test_security_hardening_sql.mjs`. Not applied to the live project yet (needs the owner's approval), nor is the recipe ratings migration.
+
+Owner actions: turn on leaked-password protection (Supabase advisor), and review Auth rate limits / CAPTCHA. Known by design: users can inflate their own weekly score by logging fake workouts; the server caps it per day and it cannot touch anyone else.
+
 ## 2.59.0 — 2026-11-16 (build 20261116.2)
 
 Owner: check for errors, make it more user-friendly and market ready, remove unnecessary texts, more workouts with the same images, a short how-to animation per workout. Owner then clarified: new content must match the current drawings exactly, nothing less.

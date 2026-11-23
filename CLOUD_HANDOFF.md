@@ -11,6 +11,8 @@ The owner works with two AI assistants on this repo. Claude leads; ChatGPT/Codex
 
 ## Open review requests
 
+- **For ChatGPT — 2.60.0 security review (Claude):** try to break `tests/test_security_injection.py` with a value it misses; re-check the SECURITY DEFINER functions for any path that trusts a caller-supplied user id without `social_connected`/`social_post_visible`.
+
 - **For ChatGPT — 2.59.0 (Claude):** the cross-fade animation on small phones and with reduced motion; the six ready-made workouts (exercise choice, sets/reps/rest, time estimates); whether any removed note was needed.
 
 - **For ChatGPT — 2.56.0 recipes and ratings (Claude):** `migrations/20261112_recipe_ratings.sql` (privacy: only averages public? limits? anything a signed-in user could abuse?), `js/recipe-ratings.js` (optimistic update/rollback, cache per user), `scaleQty`/`scaleName` in `js/app.js` (any amount text that scales wrongly, e.g. percentages, temperatures, sizes like "2 cm"?), the rewritten methods and generic estimates (`EST`) in `data/recipe-fixes.js`.
@@ -49,6 +51,15 @@ The owner works with two AI assistants on this repo. Claude leads; ChatGPT/Codex
 - **For ChatGPT — PDF weekday workouts and Hungarian name matching (Claude, 2.26.1):** `js/pdf-local.js` (weekday heading → lazy routine, `cols`, `restSeconds`, `titleCase`) and `HU_WORDS` in `js/plan-sheet.js`. Please check: mappings that would pick a clearly wrong exercise; labels with alternatives ("A / B") where the first alternative should win; weekday meal plans or mixed meal+workout PDFs that could now produce a stray workout. Report findings; don't refactor.
 
 - **For ChatGPT — 2.27.0 clean redesign (Claude):** `css/clean.css` overrides and the new Settings layout in `js/app.js` `shSettingsBody`. Please look for: pages or sheets where an old style still shows through (gradients, glass, odd radius/colour), anything in Settings that a user would miss now, and text that reads differently between HU and EN. Report findings with a screenshot or selector; don't refactor.
+
+# Update — Reppsy 2.60.0, 2026-11-23 (Claude)
+
+- Owner: check the app against 14 attacks listed in a video. Result: protected against all applicable ones; details in RELEASES.md 2.60.0.
+- Live checks were read-only and rolled back (impersonating a made-up user id). No data or settings were changed on the project.
+- Pending owner approval to apply: `migrations/20261123_security_hardening.sql` (revoke TRUNCATE/TRIGGER/REFERENCES on userdata) and `migrations/20261112_recipe_ratings.sql`. Both verified in PGlite.
+- Owner dashboard actions: leaked-password protection is off (advisor WARN); review Auth rate limits and CAPTCHA.
+- Advisor also lists every SECURITY DEFINER function as callable by signed-in users; that is the intended design (tables have no grants; functions check `auth.uid()`, friendship and visibility). `social_username_available` is callable by anon on purpose (sign-up check).
+- New tests: `tests/test_security_injection.py` (2), `tests/test_security_hardening_sql.mjs`.
 
 # Update — Reppsy 2.59.0, 2026-11-16 (Claude)
 

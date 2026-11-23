@@ -3398,6 +3398,7 @@
     }
     if (k === 'import' && el.files[0]) {
       const file = el.files[0]; el.value = '';
+      if (file.size > 20 * 1024 * 1024) { toast(t('importBad')); return; }            // backups are far smaller; refuse huge files before reading them
       let contents = ''; try { contents = await readLocalText(file); } catch (er) { toast(t('importBad')); return; }
       let plan = null; try { plan = JSON.parse(contents); } catch (er) { plan = null; }
       if (plan && plan.app === 'gymapp' && plan.kind === 'plan') {                           // a plan file: routines, meal plan, rules; the log stays
