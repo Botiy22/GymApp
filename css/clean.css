@@ -397,3 +397,32 @@ body:has(dialog[open]) #coach .coach-welcome{visibility:hidden;pointer-events:no
 .rgrid .rtile>svg:last-child,.split-library .split-card>svg:last-child{position:absolute;top:16px;right:12px;width:15px;height:15px}
 @media(min-width:720px){.rgrid,.split-library{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:300px){.rgrid,.split-library{grid-template-columns:minmax(0,1fr)}}
+/* 2.61 exercises in two columns inside a routine, a ready-made preview and the exercise picker */
+.routine-exercises .extile .nt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.split-preview details>.split-exercises{margin:4px 0 14px;padding:0}
+.split-exercises .extile span{padding:9px 11px 11px}.split-exercises .extile b{font-size:.82rem}
+.pick-grid>.pickrow{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;border-radius:18px;position:relative}
+.pick-grid .pk-img{padding:0;width:100%}.pick-grid .pk-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:0}
+.pick-grid .pk-main{flex:1;align-items:flex-start;padding:10px 12px 12px;min-height:0}
+.pick-grid .pk-main>span{min-width:0}.pick-grid .pk-main b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.86rem;line-height:1.3}
+.pick-grid .pk-main i{white-space:normal;font-size:.74rem}
+.pick-grid .pk-n{position:absolute;top:8px;right:8px;background:rgba(20,23,28,.55);border-color:#fff}
+.pick-grid .pickrow.on .pk-n{background:var(--acc);border-color:var(--acc)}
+.pick-grid .pickrow.on{box-shadow:inset 0 0 0 2px var(--acc)}
+@media(max-width:300px){.routine-exercises,.split-exercises,.pick-grid{grid-template-columns:minmax(0,1fr)}}
+/* 2.61 stability programs side by side: pictures on top, buttons stacked */
+.recovery-programs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.recovery-programs .recovery-card{display:flex;flex-direction:column;min-width:0;padding:0 0 10px}
+.recovery-programs .recovery-open{display:flex;flex-direction:column;align-items:stretch;gap:10px;flex:1;min-width:0;padding:10px 10px 0;text-align:left}
+.recovery-programs .recovery-art{width:100%;height:auto;aspect-ratio:4/3}
+.recovery-programs .recovery-copy{min-width:0}
+.recovery-programs .recovery-copy b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.88rem;line-height:1.3;white-space:normal}
+.recovery-programs .recovery-copy small{white-space:normal;font-size:.74rem}
+.recovery-programs .recovery-actions{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 10px 0}
+.recovery-programs .recovery-actions .btn{width:100%;max-width:none;justify-content:center;min-height:40px;font-size:.8rem;padding:6px 8px}
+@media(max-width:300px){.recovery-programs{grid-template-columns:minmax(0,1fr)}}
+/* 2.62: exercises with only one correctly drawn frame show it alone, large and without the loop */
+.drawing-pair.single{grid-template-columns:minmax(0,1fr);max-width:300px;margin:0 auto 6px}
+.drawing-pair.single .drawing-picture{aspect-ratio:3/4;border-radius:16px}
+/* 2.62: the "ticked" check in a workout summary is a stroke icon, not a filled wedge */
+.kpis b>svg{width:28px;height:28px;fill:none;stroke:var(--acc-tx);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}

@@ -30,7 +30,7 @@ class MotionNavigation(unittest.TestCase):
     def test_every_exercise_with_a_pair_animates_and_can_pause(self):
         # 2.59: the start and end pictures cross-fade in a loop; the three hand-built studies are gone
         p,errors=self.page(390,844,'en')
-        for id in ['Hammer_Curls','Barbell_Full_Squat','Leg_Extensions','Plank']:
+        for id in ['Hammer_Curls','Barbell_Full_Squat','Leg_Press','Plank']:
             p.evaluate('(id)=>__gym.A["ex-open"]({dataset:{id}})',id)
             self.assertEqual(p.locator('exercise-motion').count(),0)
             box=p.locator('.move-anim');self.assertEqual(box.locator('.move-frame').count(),2)
@@ -45,6 +45,24 @@ class MotionNavigation(unittest.TestCase):
             self.assertEqual(box.locator('.move-frame.f1').evaluate('e=>getComputedStyle(e).animationPlayState'),'paused')
             self.assertEqual(box.locator('[data-a=move-toggle]').get_attribute('aria-label'),'Play animation')
             self.bounds(p,'movement animation');p.locator('[data-a=sheet-close]').click()
+        self.assertEqual(errors,[])
+
+    def test_single_frame_and_retired_drawings(self):
+        # 2.62: exercises whose end frame was drawn wrong show the correct frame alone; a broken drawing uses photos
+        p,errors=self.page(390,844,'en')
+        p.evaluate('(id)=>__gym.A["ex-open"]({dataset:{id}})','Front_Dumbbell_Raise')
+        self.assertEqual(p.locator('.move-anim').count(),0)
+        self.assertEqual(p.locator('.drawing-pair.single img').count(),1)
+        self.assertIn('Front_Dumbbell_Raise-0.webp',p.locator('.drawing-pair.single img').get_attribute('src'))
+        p.locator('.drawing-pair.single [data-a=fig-big]').click()
+        self.assertEqual(p.locator('.drawing-zoom img').count(),1)
+        p.locator('[data-a=sheet-close]').click()
+        p.evaluate('(id)=>__gym.A["ex-open"]({dataset:{id}})','Machine_Lateral_Raise')
+        self.assertIn('Machine_Lateral_Raise-1.webp',p.locator('.drawing-pair.single img').get_attribute('src'))
+        p.locator('[data-a=sheet-close]').click()
+        p.evaluate('(id)=>__gym.A["ex-open"]({dataset:{id}})','Leverage_Iso_Row')
+        srcs=p.locator('#sheet .drawing-pair img').evaluate_all('a=>a.map(i=>i.getAttribute("src"))')
+        self.assertTrue(srcs and all('img/ex/Leverage_Iso_Row/' in x for x in srcs),srcs)
         self.assertEqual(errors,[])
 
 if __name__=='__main__':unittest.main()

@@ -87,7 +87,7 @@ window.OvernightOats = (() => {
     { id: 'oats-tiramisu', photo: true, hu: 'Tiramisus zab', en: 'Tiramisu overnight oats', sel: { oats: 50, milk15: 100, espresso: 30, greek2: 100, cocoa: 5, honey: 10 },
       steps: { hu: ['Keverd össze a kihűlt eszpresszót a tejjel, a mézzel és a zabbal.', 'Üvegben rétegezd a görög joghurttal.', 'Tedd a hűtőbe éjszakára, és tálalás előtt szórd meg kakaóporral.'], en: ['Mix the cooled espresso with the milk, honey and oats.', 'Layer it in a jar with the Greek yogurt.', 'Chill overnight and dust with cocoa powder before serving.'] }, art: ['pour', 'serve', 'chill'] }
   ];
-  const INTRO = { hu: 'Az összetevőket és mennyiségeket mi javasoljuk; a tápértéket az alkalmazás adatbázisából számoljuk. A képek illusztrációk.', en: 'Ingredients and amounts are our suggestion; nutrition is calculated from the app’s food database. Pictures are illustrations.' };
+  const INTRO = { hu: 'Ha reggelre túl sűrű, keverj bele 1–2 evőkanál tejet. A tetejére simított fóliával nem szárad ki a felszíne.', en: 'If it is too thick in the morning, stir in 1–2 tablespoons of milk. Cling film pressed onto the surface keeps the top from drying out.' };
   function ingredientsOf(sel) {
     return Object.entries(sel).map(([id, a]) => { const it = ITEMS[id]; return [it.hu.toLowerCase(), it.en.toLowerCase(), it.ml ? [a + ' ml', a + ' ml'] : a]; });
   }

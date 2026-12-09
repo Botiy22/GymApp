@@ -1,5 +1,15 @@
 # Release versions
 
+## 2.62.0 — 2026-12-09 (build 20261209.2)
+
+Owner: exercises everywhere should be two per row (the routine sheet was still one per row); check the recipes and fix weak explanations; some drawings are buggy (bar through the leg, three arms) and the work is not finished until they are right; suggested agent teams.
+
+Lists: two-column `.exlist.exgrid` tiles for the routine sheet (`shRoutine`), the ready-made preview (`shRoutineTemplate`), the exercise picker (`#pick-list.pick-grid`, order number on the picture, selected tile outlined), ticked workouts in the workout summary, stability programs (`.recovery-programs`) and own stability routines (`.stability-routines` is now `.rgrid` tiles). Left one per row on purpose: live set logging cards and the warm-up/cool-down timer list. The ticked-workout KPI check icon rendered as a filled black wedge; it is a stroke icon now.
+
+Drawings: four reviewer agents checked all 100 pairs (start, end, thumb) and reported clean/minor/severe per exercise; every severe finding was re-checked by eye. Repairs in place: `Ab_Roller` and `Side_Lateral_Raise` had their pictures split at the wrong place (a piece of the end picture sat on the start's right edge); stitched back and the stray piece removed (thumbs regenerated), a cut dumbbell plate rim redrawn; `Seated_Bent-Over_Rear_Delt_Raise` end plate rim completed; a stray line removed from `Chin-Up` end. Not repairable without new artwork (wrong movement, swapped arms, missing hand, cable through the body, machine built differently): `still` in `data/generated-exercise-art.js` shows only the correct frame, large and without the loop, for Front_Dumbbell_Raise, Hyperextensions, Barbell_Incline_Bench_Press, Seated_Leg_Curl, Leg_Extensions, Single-Arm_Cable_Crossover, Face_Pull, Straight-Arm_Pulldown, Seated wrist curl, Dumbbell_Lunges, Split_Squat_with_Dumbbells, Single-Leg_Leg_Extension, Butterfly, Low_Cable_Crossover (start) and Machine_Lateral_Raise (end, thumb regenerated). `retired` on Leverage_Iso_Row (cropped, grey-shaded) falls back to its exercise photos. Minor findings left as they are (listed in CLOUD_HANDOFF).
+
+Recipes: lean overnight oats name the real preparation per fruit (pit the sour cherries, peel and dice the mango, drain berries); the raspberry cottage cheese cup lists its oats as a topping (was "finely ground" while the method said flakes); almond toppings no longer tell you to slice already sliced almonds; the overnight-oats note was "ingredients are our suggestion / pictures are illustrations" and is now a practical tip; the meat roll note no longer repeats the 71 °C step.
+
 ## 2.61.0 — 2026-12-09 (build 20261209.1)
 
 Owner: show workouts more accessibly, side by side in two rows. Routine tiles (`.rgrid`, plans view and program groups) and the ready-made workout list (`.split-library`) are two columns on phones (one under 300 px, three from 720 px): icon on top, name up to three lines, meta below, chevron in the corner. `css/design.css` had forced `.rgrid` to one column below 600 px; overridden in `css/clean.css`.

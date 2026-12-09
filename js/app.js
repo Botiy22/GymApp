@@ -92,7 +92,11 @@
   const ownPic = id => { const m = D().exMedia[id]; return (m && m.img) || (EX[id] && EX[id].own ? (EX[id].img || NOPIC) : /^my_/.test(id) ? NOPIC : ''); };      // a deleted own exercise has no picture to ask the server for
   const exVid = id => { const m = D().exMedia[id]; return (m && m.vid) || (EX[id] && EX[id].own && EX[id].vid) || ''; };
   const img = (id, f) => ownPic(id) || 'img/ex/' + encodeURIComponent(id) + '/' + (f || 0) + '.jpg';
-  const thumb = id => ownPic(id) || window.GENERATED_EXERCISE_ART[id]?.thumb || (!ui.figBad[id] && window.ROUTINE_ART[id]?.thumb) || (!ui.figBad[id] && window.FIG?.[id] ? 'img/fig/'+window.FIG[id]+'-0.svg' : '') || (window.EX_ART && window.EX_ART[id] ? 'img/fig/' + window.EX_ART[id] + '.webp' : 'img/ex/' + encodeURIComponent(id) + '/t.jpg');
+  // A retired drawing is broken beyond retouching: the exercise uses its photos instead.
+  const artRetired = id => !!window.GENERATED_EXERCISE_ART[id]?.retired;
+  const genArt = id => artRetired(id) ? null : window.GENERATED_EXERCISE_ART[id];
+  const lineArt = id => genArt(id) || (!artRetired(id) && window.ROUTINE_ART[id]) || null;
+  const thumb = id => ownPic(id) || genArt(id)?.thumb || (!ui.figBad[id] && lineArt(id)?.thumb) || (!ui.figBad[id] && window.FIG?.[id] ? 'img/fig/'+window.FIG[id]+'-0.svg' : '') || (window.EX_ART && window.EX_ART[id] ? 'img/fig/' + window.EX_ART[id] + '.webp' : 'img/ex/' + encodeURIComponent(id) + '/t.jpg');
   const FIG = window.FIG || {};                                                        // exercise id -> line drawing (Everkinetic)
   const EXHU = window.EX_HU || {};                                                   // Hungarian names and steps for the whole library
   const exName = id => { const e = EX[id]; if (!e) return /^my_/.test(id) ? t('myExGone') : id; return L() === 'hu' ? (e.hu || HU_NAME[id] || (EXHU[id] && EXHU[id][0]) || e.n) : e.n; };
@@ -771,12 +775,12 @@
   function stabilitySymbol(knee=false){return knee?'<svg viewBox="0 0 48 48"><path d="M18 5v11l8 7 3 19M30 5v10l-3 4M15 20l7 7 2 15M30 24l6 5M35 18h7M38 12l-4 4"/><circle cx="25" cy="23" r="5"/></svg>':'<svg viewBox="0 0 48 48"><path d="M9 37h30M24 17v12l-8 8M24 29l8 8M11 23l13-6 13 6M7 43h34"/><circle cx="24" cy="8" r="4"/></svg>';}
   function vStability(){
     const focus=ui.stabilityPage==='knee'?'knee':'stability',rows=D().routines.filter(r=>r.focus===focus);
-    return `<section class="stability-page"><div class="stability-heading"><span>${stabilitySymbol(focus==='knee')}</span><div><h2>${esc(t(focus==='knee'?'kneeRecovery':'stabilityTitle'))}</h2><p>${esc(t(focus==='knee'?'kneeRecoverySub':'stabilitySub'))}</p></div></div><nav class="seg stability-tabs" aria-label="${esc(t('stabilityTitle'))}">${['stability','knee'].map(v=>`<button class="${v===focus?'on':''}" data-a="stability-view" data-v="${v}" aria-pressed="${v===focus}">${esc(t(v==='knee'?'kneeRecovery':'stabilityTitle'))}</button>`).join('')}</nav><div class="h2row"><h3>${esc(t('yourSequences'))}</h3><button class="btn sm" data-a="r-new" data-focus="${focus}">${IC.plus}${esc(t('newPlan'))}</button></div>${!rows.length&&REC.some(p=>p.focus===focus)?`<p class="cap stability-hint">${esc(t('recoveryHint'))}</p>`:rows.length?`<div class="rlist stability-routines">${rows.map(r=>`<button class="rcard" data-a="r-open" data-id="${esc(r.id)}"><span class="stability-small-icon">${stabilitySymbol(focus==='knee')}</span><span class="rc-t"><b>${esc(rName(r))}</b><i>${r.items.length} ${esc(pl(r.items.length,'exercises'))}</i></span>${IC.chev}</button>`).join('')}</div>`:`<div class="stability-empty"><span>${stabilitySymbol(focus==='knee')}</span><h3>${esc(t(focus==='knee'?'kneeEmpty':'stabilityEmpty'))}</h3><p>${esc(t('stabilityEmptyHint'))}</p></div>`}${recoveryCards(focus)}<button class="btn stability-organise" data-a="stability-organise" data-focus="${focus}">${IC.plus}${esc(t('moveExistingRoutine'))}</button></section>`;
+    return `<section class="stability-page"><div class="stability-heading"><span>${stabilitySymbol(focus==='knee')}</span><div><h2>${esc(t(focus==='knee'?'kneeRecovery':'stabilityTitle'))}</h2><p>${esc(t(focus==='knee'?'kneeRecoverySub':'stabilitySub'))}</p></div></div><nav class="seg stability-tabs" aria-label="${esc(t('stabilityTitle'))}">${['stability','knee'].map(v=>`<button class="${v===focus?'on':''}" data-a="stability-view" data-v="${v}" aria-pressed="${v===focus}">${esc(t(v==='knee'?'kneeRecovery':'stabilityTitle'))}</button>`).join('')}</nav><div class="h2row"><h3>${esc(t('yourSequences'))}</h3><button class="btn sm" data-a="r-new" data-focus="${focus}">${IC.plus}${esc(t('newPlan'))}</button></div>${!rows.length&&REC.some(p=>p.focus===focus)?`<p class="cap stability-hint">${esc(t('recoveryHint'))}</p>`:rows.length?`<div class="rlist rgrid stability-routines">${rows.map(r=>`<button class="rcard rtile" data-a="r-open" data-id="${esc(r.id)}"><span class="r-ic stability-small-icon">${stabilitySymbol(focus==='knee')}</span><span class="rc-t"><b>${esc(rName(r))}</b><i>${r.items.length} ${esc(pl(r.items.length,'exercises'))}</i></span>${IC.chev}</button>`).join('')}</div>`:`<div class="stability-empty"><span>${stabilitySymbol(focus==='knee')}</span><h3>${esc(t(focus==='knee'?'kneeEmpty':'stabilityEmpty'))}</h3><p>${esc(t('stabilityEmptyHint'))}</p></div>`}${recoveryCards(focus)}<button class="btn stability-organise" data-a="stability-organise" data-focus="${focus}">${IC.plus}${esc(t('moveExistingRoutine'))}</button></section>`;
   }
   /* ---------- ready-made recovery programmes from the owner's clips (data/recovery.js) ---------- */
   const REC = window.RECOVERY_PROGRAMS || [];
   const recName = p => p.name[L()] || p.name.en;
-  const recPair = id => window.ROUTINE_ART[id]?.pair || (FIG[id] ? [0, 1].map(k => 'img/fig/' + FIG[id] + '-' + k + '.svg') : [img(id, 0), img(id, 1)]);
+  const recPair = id => lineArt(id)?.pair || (FIG[id] ? [0, 1].map(k => 'img/fig/' + FIG[id] + '-' + k + '.svg') : [img(id, 0), img(id, 1)]);
   const doseText = reps => /\bs$/.test(String(reps)) ? String(reps).replace(/\s*s$/, ' ' + t('secShort')) : String(reps);
   function recoveryCards(focus){
     const list=REC.filter(p=>p.focus===focus);if(!list.length)return '';
@@ -1711,6 +1715,8 @@
     return `<div class="move-anim" data-id="${esc(id)}" role="group" aria-label="${esc(t('moveTitle') + ': ' + name)}"><div class="move-stage">${[0, 1].map(k => `<img class="move-frame f${k}" src="${esc(pair[k])}" alt="" decoding="async">`).join('')}<span class="move-label l0">${esc(t('artStart'))}</span><span class="move-label l1">${esc(t('artEnd'))}</span></div><button type="button" class="move-toggle" data-a="move-toggle" aria-label="${esc(t('movePause'))}" data-play="${esc(t('movePlay'))}" data-pause="${esc(t('movePause'))}">${IC.pause || '❚❚'}${IC.play}</button></div>`;
   }
   function exerciseDrawings(id, name, board, pair, photos) {
+    // Only one correct frame exists: show it alone, large, without the start/end animation.
+    if (!board && pair.length === 1 && pair[0]) return `<div class="drawing-pair single"><button class="drawing-phase" data-a="fig-big" data-id="${esc(id)}" data-phase="0" data-still="1" data-source="${esc(pair[0])}" data-board="0" aria-label="${esc(t('figBig') + ': ' + name)}">${drawingPicture(pair[0], 0, false, name)}</button></div><p class="cap figcap">${esc(t('guideTap'))}</p>`;
     return (board ? '' : exerciseMotion(id, name, pair)) + `<div class="drawing-pair${board ? '' : ' compact'}">${[0, 1].map(phase => {
       const source = board || pair[phase], label = name + ' · ' + t(phase ? 'artEnd' : 'artStart');
       return source ? `<button class="drawing-phase" data-a="fig-big" data-id="${esc(id)}" data-phase="${phase}" data-source="${esc(source)}" data-board="${board ? '1' : '0'}" aria-label="${esc(t(photos ? 'figPhoto' : 'figBig') + ': ' + label)}">${drawingPicture(source, phase, !!board, label)}<span class="drawing-caption">${esc(t(phase ? 'artEnd' : 'artStart'))}</span></button>` : `<div class="drawing-phase"><p class="cap">${esc(t('artUnavailable'))}</p></div>`;
@@ -1723,11 +1729,11 @@
       const focus = ui.muscleFocus && ui.muscleFocus.id === id ? ui.muscleFocus.group : '', mm = focus ? MuscleMap.fromLists(e.p.includes(focus) ? [focus] : [], e.s.includes(focus) ? [focus] : []) : pl && pl.mm ? pl.mm : MuscleMap.fromLists(e.p, e.s), hst = exHistory(id);
       let best = 0, top = null; hst.forEach(x => x.sets.forEach(s => { if (s.w) return; const v = e1rm(s.kg, s.reps); if (v > best) best = v; if (!top || s.kg > top.kg || (s.kg === top.kg && s.reps > top.reps)) top = s; }));
       const pts = hst.map(x => ({ x: fmtDate(x.d), y: r1(bestOf(x.sets)) })).filter(p => p.y > 0);
-      const routineArt = window.GENERATED_EXERCISE_ART[id] || (!ui.figBad[id] && !ownPic(id) && window.ROUTINE_ART[id]);
+      const routineArt = genArt(id) || (!ui.figBad[id] && !ownPic(id) && lineArt(id));
       const art = !routineArt && (window.EX_ART || {})[id], figure = !routineArt && FIG[id], board = !ui.figBad[id] && art ? 'img/fig/' + art + '.webp' : '';
       const drawing = !ui.figBad[id] && figure;
-      const photos = !routineArt && !board && !drawing && e.k >= 2;
-      const pair = routineArt ? routineArt.pair : drawing ? [0, 1].map(phase => 'img/fig/' + figure + '-' + phase + '.svg') : photos ? [img(id,0),img(id,1)] : [];
+      const photos = !routineArt && !board && !drawing && (e.k >= 2 || artRetired(id));
+      const pair = routineArt ? (routineArt.still != null ? [routineArt.pair[routineArt.still]] : routineArt.pair) : drawing ? [0, 1].map(phase => 'img/fig/' + figure + '-' + phase + '.svg') : photos ? [img(id,0),img(id,1)] : [];
       const visual = ui.exVisual && ui.exVisual.id === id ? ui.exVisual.mode : 'movement';
       const muscleName = m => (window.MUSCLE_DETAIL[m] || [mus(m), mus(m)])[L() === 'hu' ? 0 : 1];
       const mapLabel = focus ? t('muscleSelected', muscleName(focus)) : [t('musclesWorked'), t('primary') + ': ' + e.p.map(muscleName).join(', '), t('secondary') + ': ' + e.s.map(muscleName).join(', ')].join('. ');
@@ -1736,12 +1742,12 @@
       h += visual === 'muscles' ? map : ownPic(id) && ownPic(id) !== NOPIC ? `<div class="anim one ownpic"><img src="${esc(ownPic(id))}" alt="${esc(name)}"></div>` : exerciseDrawings(id, name, board, pair, photos);
       if (item && (item.rir || item.note)) h += `<div class="tip"><b>${esc(t('planNote'))}</b>${item.rir ? 'RIR ' + esc(item.rir) + (item.note ? ' · ' : '') : ''}${esc(item.note || '')}</div>`;
       const fav = isFav(id), st = exSteps(id);
-      if (routineArt && st.list.length) h += `<section class="card routine-technique"><h3>${esc(t('howTo'))}</h3>${st.own ? '' : `<p class="cap">${esc(t('enOnly'))}</p>`}<ol class="routine-steps">${st.list.map((x,i) => `<li><span aria-hidden="true">${i+1}</span><p>${esc(x)}</p></li>`).join('')}</ol></section>`;
+      if ((routineArt || artRetired(id)) && st.list.length) h += `<section class="card routine-technique"><h3>${esc(t('howTo'))}</h3>${st.own ? '' : `<p class="cap">${esc(t('enOnly'))}</p>`}<ol class="routine-steps">${st.list.map((x,i) => `<li><span aria-hidden="true">${i+1}</span><p>${esc(x)}</p></li>`).join('')}</ol></section>`;
       h += `<div class="exmeta"><p class="en">${name !== e.n ? esc(e.n) : ''}</p><button class="favbtn${fav ? ' on' : ''}" data-a="fav-ex" data-id="${esc(id)}" aria-pressed="${fav}">${IC.star}${esc(t(fav ? 'favOn' : 'favAdd'))}</button></div><div class="chips">${visual !== 'muscles' ? e.p.map(m => `<button class="chip on" data-a="muscle-focus" data-id="${esc(id)}" data-group="${esc(m)}">${esc(mus(m))}</button>`).join('') : ''}${visual !== 'muscles' ? e.s.map(m => `<button class="chip" data-a="muscle-focus" data-id="${esc(id)}" data-group="${esc(m)}">${esc(mus(m))}</button>`).join('') : ''}<span class="chip">${esc(eqp(e.eq))}</span></div>`;
       if (pl && pl.tip) h += `<div class="tip"><b>${esc(t('coachNote'))}</b>${esc(pl.tip[L()])}</div>`;
       h += `<section class="card"><h3>${esc(t('myStats'))}</h3>` + (hst.length ? `<div class="kpis"><div><b>${best ? r1(best) : '–'}</b><i>${esc(t('est1rm'))}</i></div><div><b>${top ? (top.kg ? top.kg + '×' + top.reps : top.reps) : '–'}</b><i>${esc(t('bestSet'))}</i></div><div><b>${hst.length}</b><i>${esc(t('sessions'))}</i></div></div>${pts.length > 1 ? Charts.line(pts.slice(-20), { unit: ' kg' }) + `<p class="cap">${esc(t('e1rmChart'))}</p>` : ''}
         <div class="lastlist">${hst.slice(-3).reverse().map(x => `<p><i>${esc(fmtDate(x.d))}</i>${x.sets.map(s => `<span>${s.w ? 'W ' : ''}${s.kg ? s.kg + '×' : ''}${s.reps}</span>`).join('')}</p>`).join('')}</div>` : `<p class="empty">${esc(t('noHistoryEx'))}</p>`) + `</section>`;
-      if (!routineArt && st.list.length) h += `<section class="card"><h3>${esc(t('howTo'))}</h3>${st.own ? '' : `<p class="cap">${esc(t('enOnly'))}</p>`}<ol class="steps">${st.list.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>`;
+      if (!routineArt && !artRetired(id) && st.list.length) h += `<section class="card"><h3>${esc(t('howTo'))}</h3>${st.own ? '' : `<p class="cap">${esc(t('enOnly'))}</p>`}<ol class="steps">${st.list.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>`;
       if (e.own) h += `<section class="card"><h3>${esc(t('myExOwn'))}</h3><button class="btn" data-a="mx-edit" data-id="${esc(id)}">${IC.pen}${esc(t('edit'))}</button></section>`;
       const foot = (D().active ? `<button class="btn primary" data-a="ex-to-workout" data-id="${esc(id)}">${esc(t('addToWorkout'))}</button>` : '') + `<button class="btn" data-a="ex-to-routine" data-id="${esc(id)}">${esc(t('addToRoutine'))}</button>`;
       return { title: name, html: h, foot };
@@ -1759,7 +1765,7 @@
   function shRoutineTemplate(id) {
     return ()=>{
       const p=RoutineTemplates.templates.find(x=>x.id===id);if(!p)return {title:'',html:''};
-      return {title:p.name[L()],html:`<p class="lead">${esc(p.hint[L()])}</p><p class="split-schedule">${IC.cal}${esc(p.schedule[L()])}</p><div class="split-preview">${p.days.map((d,i)=>`<details><summary><span class="r-ic">${RICON[d.icon]}</span><span><small>${esc(t('splitSession',i+1))}</small><b>${esc(d.name[L()])}</b><small>${d.items.length} ${esc(t('exercises'))} · ~${estMin(d)} ${esc(t('min'))}</small></span>${IC.down}</summary><div>${d.items.map(it=>`<div class="split-exercise"><b>${esc(exName(it.ex))}</b><small>${it.sets} × ${esc(it.reps)} · ${clock(it.rest)}</small></div>`).join('')}</div></details>`).join('')}</div><p class="cap">${esc(t('durationHint'))}</p><p class="cap">${esc(t('splitCustomHint'))}</p>`,foot:`<button class="btn primary" data-a="routine-template-add" data-id="${p.id}">${IC.plus}${esc(t('addSplit',p.days.length))}</button>`};
+      return {title:p.name[L()],html:`<p class="lead">${esc(p.hint[L()])}</p><p class="split-schedule">${IC.cal}${esc(p.schedule[L()])}</p><div class="split-preview">${p.days.map((d,i)=>`<details><summary><span class="r-ic">${RICON[d.icon]}</span><span><small>${esc(t('splitSession',i+1))}</small><b>${esc(d.name[L()])}</b><small>${d.items.length} ${esc(t('exercises'))} · ~${estMin(d)} ${esc(t('min'))}</small></span>${IC.down}</summary><div class="exlist exgrid split-exercises">${d.items.map(it=>`<button class="exrow extile split-exercise" data-a="ex-open" data-id="${esc(it.ex)}"><img src="${thumb(it.ex)}" alt="" loading="lazy" decoding="async" width="240" height="180"><span><b>${esc(exName(it.ex))}</b><i>${it.sets} × ${esc(it.reps)} · ${clock(it.rest)}</i></span></button>`).join('')}</div></details>`).join('')}</div><p class="cap">${esc(t('durationHint'))}</p><p class="cap">${esc(t('splitCustomHint'))}</p>`,foot:`<button class="btn primary" data-a="routine-template-add" data-id="${p.id}">${IC.plus}${esc(t('addSplit',p.days.length))}</button>`};
     };
   }
   function addRoutineTemplate(id) {
@@ -1783,8 +1789,8 @@
       if (isKind(r)) return { title: shortName(rName(r)), html: `<p class="lead kind-lead">${r.kind === 'swim' ? IC.swim : IC.bike}${esc(t('kind_' + r.kind))}</p><p class="cap">${esc(kindSummary(r))}</p>${kindBlocks(r)}<p class="cap">${esc(t(r.kind === 'swim' ? 'kindSwimNote' : 'kindRideNote'))}</p>`,
         foot: `<button class="btn primary" data-a="w-start" data-id="${esc(r.id)}">${esc(t(r.kind === 'swim' ? 'kindStartSwim' : 'kindStartRide'))}</button><button class="btn" data-a="r-edit" data-id="${esc(r.id)}">${esc(t('edit'))}</button><button class="btn routine-remove" data-a="routine-remove" data-id="${esc(r.id)}" aria-label="${esc(t('deleteRoutine'))}">${IC.close}</button>` };
       const complex=RoutineTemplates.isComplex(r);
-      const h = (r.sub ? `<p class="lead">${esc(r.sub[L()])}</p>` : '') + (r.info ? `<p class="cap rinfo">${esc(typeof r.info === 'object' ? r.info[L()] || r.info.en || '' : r.info)}</p>` : '') + `<p class="cap">${r.items.length} ${esc(pl(r.items.length,'exercises'))} · ${r.items.reduce((a, i) => a + i.sets, 0)} ${esc(pl(r.items.reduce((a, i) => a + i.sets, 0),'setsWord'))}${complex?'':' · ~'+estMin(r)+' '+esc(t('min'))}</p>${!complex?`<p class="cap">${esc(t('durationHint'))}</p>`:''}${prepRow('warm', { entries: r.items }, ` data-r="${esc(r.id)}"`)}${prepRow('cool', { entries: r.items }, ` data-r="${esc(r.id)}"`)}<div class="exlist prep-gap">` +
-        r.items.map((it, i) => `<button class="exrow" data-a="ex-open" data-id="${esc(it.ex)}" data-r="${esc(r.id)}" data-i="${i}"><img src="${thumb(it.ex)}" alt="" loading="lazy" decoding="async"><span><b>${esc(itemName(it))}</b><i>${it.sets} × ${esc(bi(it.reps, r.id))}${it.rir ? ' · RIR ' + esc(it.rir) : ''} · ${esc(t('rest'))} ${clock(it.rest)}</i>${it.note ? `<i class="nt">${esc(bi(it.note, r.id))}</i>` : ''}</span>${IC.chev}</button>`).join('') + `</div>` +
+      const h = (r.sub ? `<p class="lead">${esc(r.sub[L()])}</p>` : '') + (r.info ? `<p class="cap rinfo">${esc(typeof r.info === 'object' ? r.info[L()] || r.info.en || '' : r.info)}</p>` : '') + `<p class="cap">${r.items.length} ${esc(pl(r.items.length,'exercises'))} · ${r.items.reduce((a, i) => a + i.sets, 0)} ${esc(pl(r.items.reduce((a, i) => a + i.sets, 0),'setsWord'))}${complex?'':' · ~'+estMin(r)+' '+esc(t('min'))}</p>${!complex?`<p class="cap">${esc(t('durationHint'))}</p>`:''}${prepRow('warm', { entries: r.items }, ` data-r="${esc(r.id)}"`)}${prepRow('cool', { entries: r.items }, ` data-r="${esc(r.id)}"`)}<div class="exlist exgrid prep-gap routine-exercises">` +
+        r.items.map((it, i) => `<button class="exrow extile" data-a="ex-open" data-id="${esc(it.ex)}" data-r="${esc(r.id)}" data-i="${i}"><img src="${thumb(it.ex)}" alt="" loading="lazy" decoding="async" width="240" height="180"><span><b>${esc(itemName(it))}</b><i>${it.sets} × ${esc(bi(it.reps, r.id))}${it.rir ? ' · RIR ' + esc(it.rir) : ''}</i><i>${esc(t('rest'))} ${clock(it.rest)}</i>${it.note ? `<i class="nt">${esc(bi(it.note, r.id))}</i>` : ''}</span></button>`).join('') + `</div>` +
         (complex?'':`<button class="btn tickbtn" data-a="w-tick" data-id="${esc(r.id)}">${IC.check}${esc(t('tickWorkout'))}</button>`) + (D().plan && D().plan.train.length ? `<button class="link" data-a="plan-notes">${esc(t('planRules'))}</button>` : '');
       return { title: shortName(rName(r)), html: h, foot: `<button class="btn primary" data-a="w-start" data-id="${esc(r.id)}">${esc(t(complex?'startComplex':'startWorkout'))}</button><button class="btn" data-a="r-edit" data-id="${esc(r.id)}">${esc(t('edit'))}</button><button class="btn routine-remove" data-a="routine-remove" data-id="${esc(r.id)}" aria-label="${esc(t('deleteRoutine'))}">${IC.close}</button>` };
     };
@@ -1870,7 +1876,7 @@
   /* Exercise picker: tick as many as you like, the number shows the order, one button adds them all. */
   const newPick = o => Object.assign({ q: '', grp: '', mus: '', eq: '', limit: 40, sel: [], title: t('addExercise'), lead: '', cta: t('add'), done: null }, o);
   function shPicker() {
-    const fn = () => { const st = ui.pick; return { title: st.title, html: (st.lead ? `<p class="lead">${esc(st.lead)}</p>` : '') + libControls(true) + `<div id="pick-list" class="exlist">${libRows(true)}</div>`,
+    const fn = () => { const st = ui.pick; return { title: st.title, html: (st.lead ? `<p class="lead">${esc(st.lead)}</p>` : '') + libControls(true) + `<div id="pick-list" class="exlist exgrid pick-grid">${libRows(true)}</div>`,
       foot: `<button class="btn primary" data-a="pick-done" ${st.sel.length ? '' : 'disabled'}>${esc(st.cta)}<span id="pk-count">${st.sel.length ? ' (' + st.sel.length + ')' : ''}</span></button>` }; };
     fn.kind = 'picker'; return fn;
   }
@@ -1966,7 +1972,7 @@
       if(rankUps&&rankUps.length)h+=`<section class="rank-unlocks"><h3>${esc(t('rankUnlocked'))}</h3>${rankUps.map(r=>`<div>${rankBadge(r.tier)}<span><b>${esc(StrengthRanks.tiers[r.tier][L()])}</b><small>${esc(r[L()])} · ${dec(r.best)} kg</small></span></div>`).join('')}<button class="link" data-a="open-ranks">${esc(t('yourRanks'))}</button></section>`;
       h += prs ? prepRow('cool', w, ` data-w="${esc(w.id)}"`) : (w.warm || w.cool ? `<p class="cap">${[w.warm ? t('warmTitle') : '', w.cool ? t('coolTitle') : ''].filter(Boolean).map(x => esc(x) + ' ✓').join(' · ')}</p>` : '');
       if (prs && prs.length) h += `<div class="tip pr"><b>${esc(t('newRecords'))}</b>${prs.map(p => `<span>${esc(itemName(p))}: ${r1(p.v)} kg${p.was ? ' (' + esc(t('was')) + ' ' + r1(p.was) + ')' : ''}</span>`).join('')}</div>`;
-      if (w.tick) h += `<p class="cap">${esc(t('tickedInfo'))}</p>` + (w.pl || []).map(x => `<div class="wk-ex"><button class="exrow" data-a="ex-open" data-id="${esc(x.ex)}"><img src="${thumb(x.ex)}" alt="" loading="lazy" decoding="async"><span><b>${esc(exName(x.ex))}</b><i>${x.n} ${esc(pl(x.n,'setsWord'))}</i></span>${IC.chev}</button></div>`).join('');
+      if (w.tick) h += `<p class="cap">${esc(t('tickedInfo'))}</p>` + `<div class="exlist exgrid">${(w.pl || []).map(x => `<button class="exrow extile" data-a="ex-open" data-id="${esc(x.ex)}"><img src="${thumb(x.ex)}" alt="" loading="lazy" decoding="async" width="240" height="180"><span><b>${esc(exName(x.ex))}</b><i>${x.n} ${esc(pl(x.n,'setsWord'))}</i></span></button>`).join('')}</div>`;
       // Each exercise opens to its sets one by one: set number, weight and reps (warm-up sets marked).
       h += w.entries.map(e => { let n = 0; const best = e.sets.filter(x => !x.w).reduce((m, x) => x.kg * x.reps > m.kg * m.reps ? x : m, { kg: 0, reps: 0 });
         return `<details class="wk-ex wk-sets"><summary><img src="${thumb(e.ex)}" alt="" loading="lazy" decoding="async"><span><b>${esc(itemName(e))}</b><i>${e.sets.length} ${esc(pl(e.sets.length,'setsWord'))}${best.reps ? ' · ' + esc(t('bestSet')) + ' ' + (best.kg ? dec(best.kg) + ' kg × ' : '') + best.reps : ''}</i></span>${IC.down}</summary>
@@ -2997,7 +3003,7 @@
     'fig-big'(el) {
       const phase = el.dataset.phase === '1' ? 1 : 0, source = el.dataset.source;
       if (!source) return;
-      const label = exName(el.dataset.id) + ' · ' + t(phase ? 'artEnd' : 'artStart');
+      const label = el.dataset.still ? exName(el.dataset.id) : exName(el.dataset.id) + ' · ' + t(phase ? 'artEnd' : 'artStart');
       openSheet(() => ({ title: label, html: `<div class="drawing-zoom" data-id="${esc(el.dataset.id)}" data-phase="${phase}">${drawingPicture(source, phase, el.dataset.board === '1', label)}</div>` }));
     },
     'acc-help'() { openSheet(shAccHelp()); },
@@ -3489,7 +3495,7 @@
     if (src.indexOf('img/fig/') === 0 || src.indexOf('img/guide/') === 0 || src.indexOf('img/routine-line/') === 0) {
       const holder = el.closest('[data-id]'), id = holder && holder.dataset.id;
       if (id) ui.figBad[id] = 1;
-      if (!el.closest('.drawing-picture') && id && window.ROUTINE_ART[id] && EX[id]?.k >= 2) { el.src=img(id,'t');return; }
+      if (!el.closest('.drawing-picture') && id && lineArt(id) && EX[id]?.k >= 2) { el.src=img(id,'t');return; }
       const picture = el.closest('.drawing-picture');
       if (picture && id && EX[id] && EX[id].k >= 2) { const button=picture.closest('button'),phase=Number((button||holder).dataset.phase)||0;const source=img(id,phase);el.className='';el.src=source;if(button){button.dataset.source=source;button.dataset.board='0';button.setAttribute('aria-label',t('figPhoto')+': '+el.alt);}return; }
       if (picture) { picture.innerHTML = `<span class="phase-missing">${esc(t('artUnavailable'))}</span>`; const button = picture.closest('button'); if (button) button.disabled = true; }

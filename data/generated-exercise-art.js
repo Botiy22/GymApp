@@ -1,4 +1,6 @@
-/* Original generated illustrations; exact exercise IDs, no stock-photo fallback. */
+/* Original generated illustrations; exact exercise IDs.
+   still: only that frame is drawn correctly, so it is shown alone without the start/end animation.
+   retired: the drawing is broken, so the exercise falls back to its photos. */
 window.GENERATED_EXERCISE_ART = {
   "Barbell_Bench_Press_-_Medium_Grip": {
     "pair": [
@@ -22,7 +24,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Barbell_Incline_Bench_Press_-_Medium_Grip-1.webp"
     ],
     "thumb": "img/atlas-line/Barbell_Incline_Bench_Press_-_Medium_Grip-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Dumbbell_Shoulder_Press": {
     "pair": [
@@ -78,7 +81,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/routine-line/Leverage_Iso_Row-1.webp"
     ],
     "thumb": "img/routine-line/Leverage_Iso_Row-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "retired": true
   },
   "Bent_Over_Barbell_Row": {
     "pair": [
@@ -222,7 +226,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Seated_Leg_Curl-1.webp"
     ],
     "thumb": "img/atlas-line/Seated_Leg_Curl-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Leg_Extensions": {
     "pair": [
@@ -230,7 +235,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Leg_Extensions-1.webp"
     ],
     "thumb": "img/atlas-line/Leg_Extensions-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Standing_Calf_Raises": {
     "pair": [
@@ -294,7 +300,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Single-Arm_Cable_Crossover-1.webp"
     ],
     "thumb": "img/atlas-line/Single-Arm_Cable_Crossover-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Dips_-_Chest_Version": {
     "pair": [
@@ -318,7 +325,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/routine-line/Face_Pull-1.webp"
     ],
     "thumb": "img/routine-line/Face_Pull-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Straight-Arm_Pulldown": {
     "pair": [
@@ -326,7 +334,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/routine-line/Straight-Arm_Pulldown-1.webp"
     ],
     "thumb": "img/routine-line/Straight-Arm_Pulldown-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Seated_Dumbbell_Palms-Up_Wrist_Curl": {
     "pair": [
@@ -334,7 +343,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Seated_Dumbbell_Palms-Up_Wrist_Curl-1.webp"
     ],
     "thumb": "img/atlas-line/Seated_Dumbbell_Palms-Up_Wrist_Curl-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Dumbbell_Lunges": {
     "pair": [
@@ -342,7 +352,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Dumbbell_Lunges-1.webp"
     ],
     "thumb": "img/atlas-line/Dumbbell_Lunges-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Barbell_Lunge": {
     "pair": [
@@ -358,7 +369,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Split_Squat_with_Dumbbells-1.webp"
     ],
     "thumb": "img/atlas-line/Split_Squat_with_Dumbbells-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Barbell_Hip_Thrust": {
     "pair": [
@@ -438,7 +450,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Machine_Lateral_Raise-1.webp"
     ],
     "thumb": "img/atlas-line/Machine_Lateral_Raise-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 1
   },
   "Belt_Squat_Machine": {
     "pair": [
@@ -462,7 +475,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Single-Leg_Leg_Extension-1.webp"
     ],
     "thumb": "img/atlas-line/Single-Leg_Leg_Extension-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Reverse_Machine_Flyes": {
     "pair": [
@@ -478,7 +492,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Butterfly-1.webp"
     ],
     "thumb": "img/atlas-line/Butterfly-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Leverage_Chest_Press": {
     "pair": [
@@ -590,7 +605,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Low_Cable_Crossover-1.webp"
     ],
     "thumb": "img/atlas-line/Low_Cable_Crossover-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Bent-Arm_Dumbbell_Pullover": {
     "pair": [
@@ -614,7 +630,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Front_Dumbbell_Raise-1.webp"
     ],
     "thumb": "img/atlas-line/Front_Dumbbell_Raise-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Seated_Bent-Over_Rear_Delt_Raise": {
     "pair": [
@@ -750,7 +767,8 @@ window.GENERATED_EXERCISE_ART = {
       "img/atlas-line/Hyperextensions_Back_Extensions-1.webp"
     ],
     "thumb": "img/atlas-line/Hyperextensions_Back_Extensions-t.webp",
-    "source": "generated"
+    "source": "generated",
+    "still": 0
   },
   "Plank": {
     "pair": [

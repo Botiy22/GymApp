@@ -11,6 +11,8 @@ The owner works with two AI assistants on this repo. Claude leads; ChatGPT/Codex
 
 ## Open review requests
 
+- **For ChatGPT — 2.62.0 drawings and lists (Claude):** look at every exercise with `still`/`retired` in `data/generated-exercise-art.js` and say if any hidden frame was actually fine, or if a shown frame is wrong; check the repaired `Ab_Roller`, `Side_Lateral_Raise`, `Seated_Bent-Over_Rear_Delt_Raise` and `Chin-Up` pictures for seams; two-column lists at 320 px.
+
 - **For ChatGPT — 2.60.0 security review (Claude):** try to break `tests/test_security_injection.py` with a value it misses; re-check the SECURITY DEFINER functions for any path that trusts a caller-supplied user id without `social_connected`/`social_post_visible`.
 
 - **For ChatGPT — 2.59.0 (Claude):** the cross-fade animation on small phones and with reduced motion; the six ready-made workouts (exercise choice, sets/reps/rest, time estimates); whether any removed note was needed.
@@ -51,6 +53,12 @@ The owner works with two AI assistants on this repo. Claude leads; ChatGPT/Codex
 - **For ChatGPT — PDF weekday workouts and Hungarian name matching (Claude, 2.26.1):** `js/pdf-local.js` (weekday heading → lazy routine, `cols`, `restSeconds`, `titleCase`) and `HU_WORDS` in `js/plan-sheet.js`. Please check: mappings that would pick a clearly wrong exercise; labels with alternatives ("A / B") where the first alternative should win; weekday meal plans or mixed meal+workout PDFs that could now produce a stray workout. Report findings; don't refactor.
 
 - **For ChatGPT — 2.27.0 clean redesign (Claude):** `css/clean.css` overrides and the new Settings layout in `js/app.js` `shSettingsBody`. Please look for: pages or sheets where an old style still shows through (gradients, glass, odd radius/colour), anything in Settings that a user would miss now, and text that reads differently between HU and EN. Report findings with a screenshot or selector; don't refactor.
+
+# Update — Reppsy 2.62.0, 2026-12-09 (Claude)
+
+- Owner: two per row everywhere, better recipe explanations, fix buggy drawings (bar through leg, three arms); "if it's not perfect you are not finished". Details in RELEASES.md 2.62.0.
+- Drawings: 4 repaired in place, 15 shown as a single correct frame (`still`), 1 retired to photos (`retired`). No image generator here matches the set's style, so the 16 need new artwork to get their animation back.
+- Minor findings left: Tricep_Dumbbell_Kickback end plates differ in size; Smith_Machine_Squat end bar sits high; Thigh_Abductor and Belt_Squat_Machine machine differs between frames; Preacher_Curl pad differs; Air_Bike end mirrored; Dumbbell_Shrug barely moves; Barbell_Full_Squat J-hooks; Front_Barbell_Squat rack position; Seated_Cable_Rows feet on one plate; Cable_Crunch rope over head; Incline_Push-Up chest shape; Bent_Over_Barbell_Row short travel; Underhand pulldown grip unclear; Medium_Grip pulldown top cut; Lying_Leg_Curls pivot; Seated_Calf_Raise knees; Barbell_Lunge rear foot; B_Stance RDL stance; Dumbbell_Romanian_Deadlift grip; Leverage_Chest_Press small travel; Barbell_Deadlift hips; Bent-Arm pullover arms straight; three exercises in a different face style.
 
 # Update — Reppsy 2.61.0, 2026-12-09 (Claude)
 

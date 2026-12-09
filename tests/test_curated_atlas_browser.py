@@ -18,7 +18,7 @@ class CuratedAtlas(unittest.TestCase):
         p.locator('#lib-list [data-a=ex-open][data-id=Leg_Extensions]').click()
         self.bounds(p,'exercise on narrow phone')
         self.assertEqual(p.locator('exercise-demo').count(),0)
-        self.assertEqual(p.locator('.drawing-phase').count(),2)
+        self.assertEqual(p.locator('.drawing-pair.single .drawing-phase').count(),1)   # 2.62: only the start frame is drawn correctly
         p.wait_for_function('()=>[...document.querySelectorAll(".drawing-phase img")].every(i=>i.complete&&i.naturalWidth>0)')
         p.locator('.drawing-phase').first.click()
         p.wait_for_function('()=>{const i=document.querySelector(".drawing-zoom img");return i?.complete&&i.naturalWidth>0}')
@@ -32,7 +32,7 @@ class CuratedAtlas(unittest.TestCase):
             # Reset visual mode if the previously opened exercise selected muscle view.
             choose(p,'[data-a=ex-visual][data-v=movement]')
             self.assertEqual(p.locator('exercise-demo').count(),0,id)
-            p.wait_for_function('()=>[...document.querySelectorAll(".drawing-phase img")].length===2&&[...document.querySelectorAll(".drawing-phase img")].every(i=>i.complete&&i.naturalWidth>0)')
+            p.wait_for_function('(id)=>[...document.querySelectorAll(".drawing-phase img")].length===(GENERATED_EXERCISE_ART[id].still!=null?1:2)&&[...document.querySelectorAll(".drawing-phase img")].every(i=>i.complete&&i.naturalWidth>0)',arg=id)
             self.assertGreaterEqual(p.locator('.routine-steps li').count(),3,id)
             p.locator('[data-a=sheet-close]').click()
         self.assertEqual(errors,[])
@@ -94,7 +94,7 @@ class CuratedAtlas(unittest.TestCase):
         context.set_offline(True);p.reload();p.wait_for_function('()=>!!window.__gym')
         result=p.evaluate('''async()=>{const paths=[...Object.values(GENERATED_EXERCISE_ART).flatMap(a=>[...a.pair,a.thumb]),...RECIPES.items.filter(r=>r.id.startsWith('protein-')&&r.nutritionParts).flatMap(r=>['','-thumb'].map(s=>'img/recipes/'+r.id+s+'.webp'))];return await Promise.all(paths.map(async path=>{const i=new Image();i.src=path;await i.decode();return i.naturalWidth>0;}));}''')
         self.assertEqual(result,[True]*320)
-        p.evaluate('()=>__gym.A["ex-open"]({dataset:{id:"Leg_Extensions"}})')
+        p.evaluate('()=>__gym.A["ex-open"]({dataset:{id:"Leg_Press"}})')
         self.assertEqual(p.locator('.move-anim .move-frame').count(),2)
         p.wait_for_function('()=>[...document.querySelectorAll(".move-frame")].every(i=>i.complete&&i.naturalWidth>0)')
         p.locator('[data-a=sheet-close]').click()

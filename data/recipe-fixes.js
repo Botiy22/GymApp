@@ -53,8 +53,8 @@
     ing: [['sovány darált marhahús (5% zsír)', 'lean minced beef (5% fat)', 250], ['fűszerkeverék, só, bors', 'spice mix, salt, pepper', ['ízlés szerint', 'to taste']],
       ['paradicsomszósz (passata)', 'tomato sauce (passata)', 40], ['sovány sonka, szeletelve', 'lean ham, sliced', 40],
       ['reszelt light mozzarella (30 g bele, 10 g a tetejére)', 'grated light mozzarella (30 g inside, 10 g on top)', 40], ['oregánó vagy bazsalikom', 'oregano or basil', ['ízlés szerint', 'to taste']]],
-    note: { hu: 'A mennyiségek egy tekercsre szóló javaslatok. A hús közepe érje el a 71 °C-ot.',
-      en: 'Amounts are a suggestion for one roll. Cook the meat to 71 °C in the centre.' },
+    note: { hu: 'A mennyiségek egy tekercsre szóló javaslatok. Maradékot lefedve, hűtőben 2 napig tárolhatsz; átmelegítve is gőzölögjön a közepe.',
+      en: 'Amounts are a suggestion for one roll. Keep leftovers covered in the fridge for up to 2 days; reheat until steaming in the centre.' },
     steps: { hu: [
       'A 250 g darált húst keverd össze a fűszerkeverékkel, egy csipet sóval és borssal, és 1–2 percig gyúrd, amíg összeáll és kissé ragad.',
       'Airfryerbe illő sütőpapíron nyomkodd kb. 20 × 15 cm-es, 1 cm vastag, egyenletes téglalappá; a széle se legyen vékonyabb a közepénél.',

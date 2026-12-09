@@ -680,16 +680,18 @@ class AppBrowserTests(unittest.TestCase):
         for eid in ids:
             self.page.evaluate('(id) => __gym.A["ex-open"]({dataset:{id}})',eid)
             images=self.page.locator('#sheet .drawing-pair img')
-            expect(images).to_have_count(2)
+            # 2.62: a drawing with only one correct frame is shown alone
+            expect(images).to_have_count(1 if self.page.evaluate('(id)=>GENERATED_EXERCISE_ART[id]?.still!=null',eid) else 2)
             for image in images.all():
                 self.assertGreater(image.evaluate('(el) => el.decode().then(() => el.naturalWidth)'),0,eid)
             self.page.locator('[data-a="sheet-close"]').click()
             expect(self.page.locator('#sheet')).not_to_be_visible()
-        self.page.evaluate('() => __gym.A["ex-open"]({dataset:{id:"Romanian_Deadlift"}})')
+        # A drawing retired as broken falls back to the exercise's photos (2.62)
+        self.page.evaluate('() => __gym.A["ex-open"]({dataset:{id:"Leverage_Iso_Row"}})')
         expect(self.page.locator('.figcap')).to_contain_text('Photo')
-        expect(self.page.locator('.drawing-phase').first).to_have_attribute('data-source','img/ex/Romanian_Deadlift/0.jpg')
+        expect(self.page.locator('.drawing-phase').first).to_have_attribute('data-source','img/ex/Leverage_Iso_Row/0.jpg')
         self.page.locator('.drawing-phase').nth(1).click()
-        expect(self.page.locator('.drawing-zoom img')).to_have_attribute('src','img/ex/Romanian_Deadlift/1.jpg')
+        expect(self.page.locator('.drawing-zoom img')).to_have_attribute('src','img/ex/Leverage_Iso_Row/1.jpg')
 
     def test_broken_drawing_falls_back_to_exact_exercise_photos(self):
         self.page.route('**/img/fig/0211-*.svg',lambda route:route.abort())

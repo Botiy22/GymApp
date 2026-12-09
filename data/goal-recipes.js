@@ -23,6 +23,13 @@
           'Lefedve tedd legfeljebb 4 °C-os hűtőbe legalább 4 órára, lehetőleg egész éjszakára.',
           `Tálalás előtt keverd át${apple?', és tegyél rá néhány félretett almakockát':', majd tedd rá a félretett gyümölcsöt'}. Hűtve tárold, és 3 napon belül fogyaszd el.`]
     };
+    const prep={
+      'oats-lean-blueberry':['Rinse the blueberries and drain them well.','Az áfonyát mosd meg, és alaposan csepegtesd le.'],
+      'oats-lean-raspberry':['Rinse the raspberries gently and drain them on paper towel.','A málnát óvatosan mosd meg, és papírtörlőn csepegtesd le.'],
+      'oats-lean-cherry':['Pit the sour cherries; if frozen, thaw them first and pour off the juice.','A meggyet magozd ki; ha fagyasztott, előbb olvaszd ki, és öntsd le a levét.'],
+      'oats-lean-mango':['Peel the mango, cut the flesh off the stone and dice it small.','A mangót hámozd meg, vágd le a húsát a magról, és kockázd fel apróra.']
+    }[preset.id];
+    if(prep){steps.en[1]=`Stir in the oats. ${prep[0]} Reserve a little for the topping and fold the rest into the oats.`;steps.hu[1]=`Keverd bele a zabot. ${prep[1]} Egy keveset tegyél félre a tetejére, a többit forgasd a zabhoz.`;}
     if(apple){steps.en[1]='Reserve a few small apple pieces for the topping. Grate the rest and stir it into the oats with the cinnamon.';steps.hu[1]='Néhány almakockát tegyél félre a tetejére. A többit reszeld le, és a fahéjjal együtt keverd a zabhoz.';}
     const v=O.compute(preset.sel);
     const ing=Object.entries(preset.sel).map(([id,a])=>{const it=O.ITEMS[id];return[it.hu,it.en,it.ml?[(a/100).toLocaleString('hu-HU')+' dl',(a/100)+' dl']:a];});
