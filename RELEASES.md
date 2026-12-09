@@ -1,5 +1,9 @@
 # Release versions
 
+## 2.61.0 — 2026-12-09 (build 20261209.1)
+
+Owner: show workouts more accessibly, side by side in two rows. Routine tiles (`.rgrid`, plans view and program groups) and the ready-made workout list (`.split-library`) are two columns on phones (one under 300 px, three from 720 px): icon on top, name up to three lines, meta below, chevron in the corner. `css/design.css` had forced `.rgrid` to one column below 600 px; overridden in `css/clean.css`.
+
 ## 2.60.0 — 2026-11-23 (build 20261123.1)
 
 Owner: check the app against 14 attacks from a video (type /admin, change the ID in the URL, API key in the browser, edit the price, order -1 items, fake a payment, redeem 100 times, admin at signup, guess the login code, prompt-inject the AI, script in the username, upload a non-photo, .env in Git, query the database).

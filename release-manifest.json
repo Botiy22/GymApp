@@ -1,6 +1,6 @@
 {
-  "version": "2.60.0",
-  "build": "20261123.1",
+  "version": "2.61.0",
+  "build": "20261209.1",
   "assets": {
     "img/swim/freestyle-entry.webp": "aa7efabee99a7bf6f2fb36df5862fcc7f55792635f297cd1de25aab4de6b5e6a",
     "img/swim/freestyle-catch.webp": "b5cec5eafb118f5c588d2962166f6b19a97a5b3ae35f44a14b6a054c44156224",
@@ -376,11 +376,11 @@
     "js/modal-lock.js": "a475e98805cd338e67ab05f8d91bc3d5aa5c76126b191b2bec9e765383cf2eac",
     "js/rides.js": "04d3df0b0a77072c7ada5c68caa1db64cfa3fbbf120a69ecfce08dd3fbaeda84",
     "css/ride.css": "047d1700e0d3f3c4d067cfbfef95fbd326d87d1ae7def1b1e311d3bd35dead78",
-    "css/clean.css": "5dd93992fb439dd4d68af483a3b29a85416463d3585240d231dc12b9aa7f3706",
+    "css/clean.css": "c3a939afb236b0ac307a23df29744b9b547a7e8baa62eb1d584054f81d362cbb",
     "vendor/leaflet/leaflet.js": "dc71f8a6880bc3ca1bd9fa8dc5f1af48c702dc510b0a78240a07c5feed7ce935",
     "vendor/leaflet/leaflet.css": "337bfca5cabd03b39815b2700febe2b3b7edf55921c59cd49f88ecb328212303",
     "./": "d19ff18845f3695ef1eaaf47bca7a57b3c3c4a99920f3f49c7e2c098e3a879ba",
-    "js/release.js": "695bdcbb7a0320f8307ebf12e0b2f421fb74136e65b0df3cbc10632fdc9f53f0",
+    "js/release.js": "acc819b0d2f443e88ed46243c5bfef84e4d97eb4eb72e321edc429206eb734c1",
     "index.html": "d19ff18845f3695ef1eaaf47bca7a57b3c3c4a99920f3f49c7e2c098e3a879ba",
     "css/app.css": "f964ccd96e1719d65e9f79c434be23090a93786459b1ab4e496e0711983d080a",
     "manifest.webmanifest": "2be0fe0aabcc9ff83f8ca188c347227e71d84eb963cc213955a68bff932d5140",

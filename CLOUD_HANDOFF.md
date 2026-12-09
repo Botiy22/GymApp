@@ -52,6 +52,11 @@ The owner works with two AI assistants on this repo. Claude leads; ChatGPT/Codex
 
 - **For ChatGPT — 2.27.0 clean redesign (Claude):** `css/clean.css` overrides and the new Settings layout in `js/app.js` `shSettingsBody`. Please look for: pages or sheets where an old style still shows through (gradients, glass, odd radius/colour), anything in Settings that a user would miss now, and text that reads differently between HU and EN. Report findings with a screenshot or selector; don't refactor.
 
+# Update — Reppsy 2.61.0, 2026-12-09 (Claude)
+
+- Owner: workouts side by side in two rows. Two-column grid for `.rgrid` routine tiles and `.split-library` ready-made workouts (CSS only, `css/clean.css`).
+- Owner also asked how to make short how-to animations; answered in chat (no code change). Options: current start/end cross-fade (2.59); a licensed animation library; or generated in-between frames if an image tool becomes available.
+
 # Update — Reppsy 2.60.0, 2026-11-23 (Claude)
 
 - Owner: check the app against 14 attacks listed in a video. Result: protected against all applicable ones; details in RELEASES.md 2.60.0.

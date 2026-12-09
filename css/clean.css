@@ -386,3 +386,14 @@ body:has(dialog[open]) #coach .coach-welcome{visibility:hidden;pointer-events:no
 }
 .drawing-pair.compact{grid-template-columns:repeat(2,minmax(0,1fr));max-width:280px}
 .drawing-pair.compact .drawing-picture{aspect-ratio:4/3}.drawing-pair.compact .drawing-caption{padding:6px;font-size:.72rem}
+/* 2.61 workouts side by side: routine tiles and ready-made workouts in two columns on phones, icon on top */
+.rgrid,.split-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rgrid .rtile,.split-library .split-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:132px;padding:14px 14px 16px;border-radius:18px;text-align:left}
+.rgrid .rtile .r-ic,.split-library .split-card .r-ic{width:40px;height:40px;border-radius:12px;flex:none}
+.rgrid .rtile .rc-t,.split-library .split-card>span:nth-child(2){flex:none;width:100%;min-width:0}
+.rgrid .rtile .rc-t b,.split-library .split-card b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:.92rem;line-height:1.3;overflow-wrap:anywhere}
+.rgrid .rtile .rc-t i,.split-library .split-card small{display:block;margin-top:4px;font-size:.75rem;line-height:1.35;white-space:normal}
+.split-library .split-card small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rgrid .rtile>svg:last-child,.split-library .split-card>svg:last-child{position:absolute;top:16px;right:12px;width:15px;height:15px}
+@media(min-width:720px){.rgrid,.split-library{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:300px){.rgrid,.split-library{grid-template-columns:minmax(0,1fr)}}
