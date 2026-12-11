@@ -1,5 +1,9 @@
 # Release versions
 
+## 2.63.1 — 2026-12-11 (build 20261211.2)
+
+Owner: bring back the calorie clock. The food page uses `calorieClock()` again (dial, eaten, goal, remaining) with `macroBubbles()` under it; the big-number `calorieBubble()` is removed. Bubble cards, the 7-day average card, Trends and the training week columns stay. `test_clock_motion` is back to checking the food clock; `test_bubble_trends` checks the clock is on the food page.
+
 ## 2.63.0 — 2026-12-11 (build 20261211.1)
 
 Owner: take the "bubble" look of the Noshbun screenshots (clean overall, the diagrams), keep Reppsy's own colours.

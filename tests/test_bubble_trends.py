@@ -23,9 +23,9 @@ class BubbleTrends(unittest.TestCase):
             p.locator('#tabbar [data-tab=food]').click()
             self.assertEqual(p.locator('[data-calorie-total]').inner_text(), '500')
             self.assertEqual(p.locator('.macro-bubble').count(), 3)
-            self.assertEqual(p.locator('.kcal-bar i').evaluate('e=>e.style.width'), '25%')
+            self.assertEqual(p.locator('.bubble-day .dial-wrap').count(), 1)   # the calorie clock stays on the food page
             if lang == 'en':
-                self.assertEqual(p.locator('.calorie-remaining').inner_text(), '1,500 left')
+                self.assertEqual(p.locator('.calorie-remaining').inner_text(), '1,500 kcal remaining')
                 self.assertIn('120 left of 150', p.locator('.macro-bubble.mb-p').inner_text())
             # The 7-day average counts only logged days and leaves today out: (1600+1800+1400)/3 = 1600
             card = p.locator('.trend-card')

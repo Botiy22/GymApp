@@ -397,12 +397,10 @@
   function trendColumns(tr, goal, mini) {
     return Charts.columns(tr.rows.map(r => ({ label: r.today ? t('today') : tr.rows.length > 14 ? String(+r.day.slice(8)) : dayLetter(r.day), value: r.sum ? Math.round(r.sum.kcal) : null, text: r.sum ? compact(r.sum.kcal) : '', today: r.today, title: fmtDate(r.day + 'T12:00') + (r.sum ? ': ' + compact(r.sum.kcal) + ' kcal' : '') })), { goal, goalText: goal ? t('goalShort', compact(goal)) : '', mini, aria: t('trendAria', compact(tr.kcal), tr.n) });
   }
-  function calorieBubble(eaten, goal, tg, sum) {
-    const left = goal ? goal - eaten : 0, pct = goal > 0 ? Math.min(100, eaten / goal * 100) : 0;
+  function macroBubbles(tg, sum) {
     const macro = (k, cls, name) => { const g = tg && tg[k] > 0 ? tg[k] : 0, v = sum[k], rest = g - v;
       return `<div class="macro-bubble ${cls}"><small>${esc(name)}</small><b><span class="macro-value">${Math.round(v)}</span><span class="macro-of"> g</span></b>${g ? `<i class="mb-bar"><span style="width:${Math.min(100, v / g * 100)}%"></span></i><em>${esc(rest >= 0 ? t('gramsLeftOf', Math.round(rest), dec(Math.round(g))) : t('gramsOverOf', Math.round(-rest), dec(Math.round(g))))}</em>` : ''}</div>`; };
-    return `<div class="kcal-bubble fuel"${fuelStyle(eaten, goal)}><div class="kcal-head"><p><b data-calorie-total>${compact(eaten)}</b><span data-calorie-goal>${goal ? esc(t('calorieOfShort', compact(goal))) : esc(t('noCalorieTarget'))}</span></p>${goal ? `<strong class="calorie-remaining">${esc(t(left < 0 ? 'calorieOverShort' : 'calorieLeftShort', compact(Math.abs(left))))}</strong>` : ''}</div>${goal ? `<div class="kcal-bar" role="progressbar" aria-label="${esc(compact(eaten) + ' / ' + compact(goal) + ' kcal')}" aria-valuemin="0" aria-valuemax="${Math.round(goal)}" aria-valuenow="${Math.round(Math.min(eaten, goal))}"><i style="width:${pct.toFixed(1)}%"></i></div>` : ''}</div>
-      <div class="macro-bubbles">${macro('p', 'mb-p', t('protein'))}${macro('c', 'mb-c', t('carbs'))}${macro('f', 'mb-f', t('fat'))}</div>`;
+    return `<div class="macro-bubbles">${macro('p', 'mb-p', t('protein'))}${macro('c', 'mb-c', t('carbs'))}${macro('f', 'mb-f', t('fat'))}</div>`;
   }
   function weekAverageCard(goal) {
     const tr = foodTrend(7, today());
@@ -1000,7 +998,7 @@
     h += `<div class="datenav"><button class="icon-btn" data-a="food-day" data-d="-1" aria-label="${esc(t('prevDay'))}">${IC.back}</button><button class="datebtn" data-a="cal" data-d="${ui.foodDate}" aria-label="${esc(t('openCal'))}"><b>${ui.foodDate === today() ? esc(t('today')) : esc(fmtDate(ui.foodDate + 'T12:00', true))}</b>${IC.down}</button><button class="icon-btn flip" data-a="food-day" data-d="1" aria-label="${esc(t('nextDay'))}" ${ui.foodDate >= today() ? 'disabled' : ''}>${IC.back}</button></div>`;
     h += quickLog();
     if (!tg) h += `<button class="note" data-a="targets"><b>${esc(t('setTargets'))}</b><span>${esc(t('setTargetsSub'))}</span></button>`;
-    h += `<section class="card cal bubble-day">${calorieBubble(sum.kcal,tg&&tg.kcal,tg,sum)}
+    h += `<section class="card cal bubble-day">${calorieClock(sum.kcal,tg&&tg.kcal,false)}${macroBubbles(tg,sum)}
       ${energyBudgetPanel(ui.foodDate,sum.kcal,tg0&&tg0.kcal)}
       ${fromPlan ? `<p class="cap plancap">${esc(t('planTgCap'))}</p>` : tg ? `<button class="link" data-a="targets">${esc(t('editTargets'))}</button>` : ''}</section>`;
     h += planCard(ui.foodDate, true);

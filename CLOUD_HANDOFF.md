@@ -56,6 +56,10 @@ The owner works with two AI assistants on this repo. Claude leads; ChatGPT/Codex
 
 - **For ChatGPT — 2.27.0 clean redesign (Claude):** `css/clean.css` overrides and the new Settings layout in `js/app.js` `shSettingsBody`. Please look for: pages or sheets where an old style still shows through (gradients, glass, odd radius/colour), anything in Settings that a user would miss now, and text that reads differently between HU and EN. Report findings with a screenshot or selector; don't refactor.
 
+# Update — Reppsy 2.63.1, 2026-12-11 (Claude)
+
+- Owner: bring back the calorie clock on the food page. Done; macro bubbles stay under it.
+
 # Update — Reppsy 2.63.0, 2026-12-11 (Claude)
 
 - Owner: "bubble" look from Noshbun screenshots, keep our colours. New `css/bubbles.css`, food summary bubble + macro bubbles, 7-day average card, Trends sheet (7/30/90), training-week columns. Details in RELEASES.md 2.63.0.

@@ -29,10 +29,9 @@ class ClockMotion(unittest.TestCase):
     def test_food_clock_fill_and_profile_share_current_level(self):
         page,errors=self.goals();page.locator('#tabbar [data-tab=food]').click()
         page.evaluate('''()=>{Store.d.food[__gym.ui.foodDate]=[{id:'food',name:'Meal',g:200,kcal:1325,p:20,c:30,f:10}];Store.save();__gym.render();}''')
-        # 2.63: the food page shows the day as a big number with a progress bar; the clock stays on the profile
-        page.wait_for_function('()=>document.querySelector(".kcal-bar i")?.style.width==="50%"')
-        self.assertEqual(page.locator('.macro-bubble').count(),3)
-        page.evaluate('()=>__gym.A["profile-home"]()');page.wait_for_function('()=>+document.querySelector(".dial-wrap").dataset.clockDisplay===.5');self.assertEqual(page.locator('.dial-wrap .filled').count(),30)
+        page.wait_for_function('()=>{const c=document.querySelector(".dial-wrap");return +c.dataset.clockDisplay>0&&+c.dataset.clockDisplay<.5}')
+        page.wait_for_function('()=>+document.querySelector(".dial-wrap").dataset.clockDisplay===.5');self.assertEqual(page.locator('.dial-wrap .filled').count(),30)
+        page.evaluate('()=>__gym.A["profile-home"]()');self.assertEqual(page.locator('.dial-wrap').get_attribute('data-clock-display'),'0.5')
         page.evaluate('()=>{Store.d.food={};Store.save();__gym.render()}');page.wait_for_function('()=>+document.querySelector(".dial-wrap").dataset.clockDisplay===0');self.assertEqual(page.locator('.dial-wrap .filled').count(),0);self.assertEqual(errors,[])
 
     def test_reduced_motion_immediate_and_date_changes_do_not_borrow_fill(self):

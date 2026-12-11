@@ -103,3 +103,4 @@
 .week-bubble .cols{--colh:96px;margin-bottom:30px}
 .week-bubble .col.empty .col-dash{opacity:.5}
 .week-bubble>.cap{margin:0;font-size:.74rem}
+.bubble-day .macro-bubbles{margin-top:16px}
