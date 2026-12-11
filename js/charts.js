@@ -40,6 +40,24 @@ window.Charts = (function () {
       return `<div class="hb-row"><span class="hb-l">${esc(r.label)}</span><span class="hb-t">${band}<i class="hb-f" style="width:${pct}%"></i></span><span class="hb-v">${esc(r.text != null ? r.text : r.value)}</span></div>`;
     }).join('') + '</div>';
   }
+  /* Day columns with value labels and a dashed goal line (2.63 "bubble" diagrams).
+     rows: [{label, value|null, text, today, title}]; null means nothing logged and shows a dash.
+     opt: {goal, goalText, mini, labels:'all'|'sparse', aria} */
+  function columns(rows, opt) {
+    opt = opt || {};
+    const vals = rows.map(r => r.value || 0), goal = opt.goal > 0 ? opt.goal : 0;
+    const top = Math.max(goal * 1.08, ...vals, 1);
+    const many = rows.length > 14, every = many ? Math.ceil(rows.length / 6) : 1;
+    const goalPct = goal ? goal / top * 100 : 0;
+    const cols = rows.map((r, i) => {
+      const empty = r.value == null, h = empty ? 0 : Math.max(2, r.value / top * 100);
+      const showLabel = !many || i === rows.length - 1 || (rows.length - 1 - i) % every === 0;
+      const value = !opt.mini && !many && !empty ? `<small class="col-v">${esc(r.text != null ? r.text : r.value)}</small>` : '';
+      return `<div class="col${r.today ? ' today' : ''}${empty ? ' empty' : ''}${r.future ? ' future' : ''}"${r.title ? ` title="${esc(r.title)}"` : ''}><div class="col-track">${empty ? (many || r.future ? '' : '<span class="col-dash">–</span>') : `<i class="col-bar" style="height:${h.toFixed(1)}%">${value}</i>`}</div><span class="col-x">${showLabel ? esc(r.label) : ''}</span></div>`;
+    }).join('');
+    const line = goal ? `<div class="col-goal" style="bottom:${goalPct.toFixed(1)}%">${opt.mini ? '' : `<small>${esc(opt.goalText || goal)}</small>`}</div>` : '';
+    return `<div class="cols${opt.mini ? ' mini' : ''}${many ? ' many' : ''}" role="img"${opt.aria ? ` aria-label="${esc(opt.aria)}"` : ''}><div class="cols-plot">${line}${cols}</div></div>`;
+  }
   function meter(value, target, cls) {
     const pct = target > 0 ? Math.min(100, value / target * 100) : 0;
     return `<span class="meter ${cls || ''}${target > 0 && value > target * 1.05 ? ' over' : ''}"><i style="width:${pct}%"></i></span>`;
@@ -59,5 +77,5 @@ window.Charts = (function () {
       cross.setAttribute('x1', x); cross.setAttribute('x2', x);
     }
   }
-  return { line, bars, meter, bind };
+  return { line, bars, columns, meter, bind };
 })();

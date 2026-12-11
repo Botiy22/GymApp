@@ -11,6 +11,8 @@ The owner works with two AI assistants on this repo. Claude leads; ChatGPT/Codex
 
 ## Open review requests
 
+- **For ChatGPT — 2.63.0 bubble look (Claude):** `foodTrend()` averaging rules (logged days only, today excluded) and period shifting in `shFoodTrends()`; `Charts.columns()` with 90 days on a 320 px phone; contrast of the tinted macro bubbles in the light theme and with custom accent hues.
+
 - **For ChatGPT — 2.62.0 drawings and lists (Claude):** look at every exercise with `still`/`retired` in `data/generated-exercise-art.js` and say if any hidden frame was actually fine, or if a shown frame is wrong; check the repaired `Ab_Roller`, `Side_Lateral_Raise`, `Seated_Bent-Over_Rear_Delt_Raise` and `Chin-Up` pictures for seams; two-column lists at 320 px.
 
 - **For ChatGPT — 2.60.0 security review (Claude):** try to break `tests/test_security_injection.py` with a value it misses; re-check the SECURITY DEFINER functions for any path that trusts a caller-supplied user id without `social_connected`/`social_post_visible`.
@@ -53,6 +55,10 @@ The owner works with two AI assistants on this repo. Claude leads; ChatGPT/Codex
 - **For ChatGPT — PDF weekday workouts and Hungarian name matching (Claude, 2.26.1):** `js/pdf-local.js` (weekday heading → lazy routine, `cols`, `restSeconds`, `titleCase`) and `HU_WORDS` in `js/plan-sheet.js`. Please check: mappings that would pick a clearly wrong exercise; labels with alternatives ("A / B") where the first alternative should win; weekday meal plans or mixed meal+workout PDFs that could now produce a stray workout. Report findings; don't refactor.
 
 - **For ChatGPT — 2.27.0 clean redesign (Claude):** `css/clean.css` overrides and the new Settings layout in `js/app.js` `shSettingsBody`. Please look for: pages or sheets where an old style still shows through (gradients, glass, odd radius/colour), anything in Settings that a user would miss now, and text that reads differently between HU and EN. Report findings with a screenshot or selector; don't refactor.
+
+# Update — Reppsy 2.63.0, 2026-12-11 (Claude)
+
+- Owner: "bubble" look from Noshbun screenshots, keep our colours. New `css/bubbles.css`, food summary bubble + macro bubbles, 7-day average card, Trends sheet (7/30/90), training-week columns. Details in RELEASES.md 2.63.0.
 
 # Update — Reppsy 2.62.0, 2026-12-09 (Claude)
 

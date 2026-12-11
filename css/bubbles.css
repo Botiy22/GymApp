@@ -1,0 +1,105 @@
+/* 2.63 "bubble" look: soft, borderless rounded cards, tinted macro bubbles and day-column diagrams.
+   Colours come from the existing theme variables (accent, secondary, warn, fuel), so every theme keeps its palette. */
+:root{
+  --bub-r:24px;
+  --bub-surface:var(--card);
+  --bub-shadow:0 1px 0 rgba(255,255,255,.035) inset,0 10px 28px rgba(0,0,0,.22);
+  --tint-p:var(--acc-rgb);
+  --tint-c:var(--secondary-rgb);
+  --tint-f:233,193,126;
+}
+:root[data-bg=light]{
+  --bub-shadow:0 1px 2px rgba(62,45,30,.05),0 10px 26px rgba(62,45,30,.07);
+  --tint-f:200,150,60;
+}
+
+/* Cards become soft bubbles: no hairline border, a gentle lift instead */
+.card,.hero,.note,.rcard,.exrow,.frow,.settings-group,.kpis div,.trend-card{border-color:transparent;box-shadow:var(--bub-shadow)}
+.card,.hero,.settings-group,.trend-card{border-radius:var(--bub-r)}
+.rcard,.exrow,.note{border-radius:20px}
+
+/* Segmented controls: a quiet track with a raised pill */
+.seg{border-color:transparent;background:color-mix(in srgb,var(--bub-surface) 78%,var(--bg));border-radius:18px;padding:4px;box-shadow:none}
+.seg button{border-radius:14px}
+.seg button.on{background:var(--raised);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+:root[data-bg=light] .seg button.on{background:#fff;box-shadow:0 2px 8px rgba(62,45,30,.1)}
+
+/* ---------- Today: big number, progress bar, macro bubbles ---------- */
+.bubble-day{padding:20px}
+.kcal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.kcal-head p{margin:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.kcal-head p b{font-size:2.55rem;line-height:1;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.kcal-head p span{color:var(--mut);font-size:1rem;font-weight:600}
+.kcal-head .calorie-remaining{margin:0;font-size:1rem;font-weight:750;color:var(--fuel-tx,var(--acc-tx));white-space:nowrap;padding-bottom:3px}
+.kcal-bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);margin:14px 0 16px;overflow:hidden}
+.kcal-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--fuel,var(--acc)) 70%,var(--bub-surface)),var(--fuel,var(--acc)));transition:width .5s cubic-bezier(.2,.7,.3,1)}
+.macro-bubbles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.macro-bubble{--t:var(--tint-p);border-radius:18px;padding:12px 12px 11px;background:rgba(var(--t),.13);box-shadow:inset 0 0 0 1px rgba(var(--t),.16);min-width:0}
+.macro-bubble.mb-c{--t:var(--tint-c)}
+.macro-bubble.mb-f{--t:var(--tint-f)}
+.macro-bubble small{display:block;color:var(--mut);font-size:.78rem;font-weight:650;margin-bottom:4px}
+.macro-bubble b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.macro-bubble .macro-value{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;color:rgb(var(--t));font-variant-numeric:tabular-nums}
+:root[data-bg=light] .macro-bubble .macro-value{color:color-mix(in srgb,rgb(var(--t)) 62%,#000)}
+.macro-bubble .macro-of{font-size:.78rem;color:var(--mut);font-weight:600}
+.mb-bar{display:block;height:4px;border-radius:9px;background:rgba(var(--t),.18);margin-top:9px;overflow:hidden}
+.mb-bar span{display:block;height:100%;border-radius:inherit;background:rgb(var(--t))}
+.macro-bubble em{display:block;font-style:normal;font-size:.74rem;line-height:1.3;color:var(--mut);margin-top:6px}
+.bubble-day .energy-budget{margin-top:16px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+@media(max-width:340px){.macro-bubble{padding:10px 9px}.macro-bubble .macro-value{font-size:1.2rem}.kcal-head p b{font-size:2.2rem}}
+
+/* ---------- Diary rows as one bubble list ---------- */
+#food-diary>.flist{gap:0;background:var(--bub-surface);border-radius:var(--bub-r);box-shadow:var(--bub-shadow);padding:4px 16px;overflow:hidden}
+#food-diary>.flist>.frow{background:none;box-shadow:none;border:0;border-radius:0;padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+#food-diary>.flist>.frow:last-child{border-bottom:0}
+#food-diary .frow>span>b{font-weight:650}
+#food-diary .frow>strong{font-size:1.05rem;font-variant-numeric:tabular-nums}
+#food-diary .frow>strong::after{content:' kcal';font-size:.74rem;font-weight:600;color:var(--mut)}
+
+/* ---------- Day columns (food trends, training week) ---------- */
+.cols{--colh:150px;margin:6px 0 26px}
+.cols.mini{--colh:54px;margin:12px 0 20px}
+.cols-plot{position:relative;height:var(--colh);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;align-items:end}
+.cols.many .cols-plot{gap:2px}
+.col{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.col-track{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.col-bar{position:relative;display:block;width:100%;max-width:46px;border-radius:9px 9px 5px 5px;background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 62%,var(--bub-surface)));transition:height .5s cubic-bezier(.2,.7,.3,1)}
+.cols.mini .col-bar{border-radius:7px 7px 4px 4px;max-width:40px}
+.cols.many .col-bar{border-radius:3px 3px 1px 1px}
+.col.today .col-bar{background:rgba(var(--acc-rgb),.38);box-shadow:inset 0 0 0 2px var(--acc)}
+.col-v{font-style:normal;position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;font-size:.68rem;font-weight:650;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.col-dash{color:var(--mut);font-weight:700;line-height:1;padding-bottom:2px}
+.col-x{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:7px;font-size:.72rem;color:var(--mut);white-space:nowrap}
+.col.today .col-x{color:var(--acc-tx);font-weight:750;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.cols.mini .col-x{font-size:.7rem}
+.col-goal{position:absolute;left:0;right:0;border-top:1.5px dashed color-mix(in srgb,var(--ink) 38%,transparent);pointer-events:none;z-index:1}
+.col-goal small{position:absolute;right:0;bottom:3px;font-size:.68rem;color:var(--mut);font-weight:650;background:var(--bub-surface);padding-left:4px}
+.cols:not(.mini) .cols-plot{margin-top:22px}
+
+/* 7-day average bubble on the food page */
+.trend-card{display:block;width:100%;text-align:left;position:relative;background:var(--bub-surface);padding:18px 20px 8px;margin-top:14px;color:var(--ink)}
+.trend-card>svg{position:absolute;right:16px;top:22px;width:20px;height:20px;color:var(--mut);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trend-head small{display:block;color:var(--mut);font-size:.8rem;font-weight:600}
+.trend-head b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.trend-head b span{font-size:.85rem;font-weight:600;color:var(--mut);letter-spacing:0}
+.trend-card:active{transform:scale(.985)}
+
+/* Trends sheet */
+.trend-len{margin-bottom:10px}
+.trend-range{justify-content:space-between}
+.trend-range b{font-weight:700}
+.trend-summary small{display:block;color:var(--mut);font-size:.8rem;font-weight:600}
+.trend-big{margin:2px 0 12px}
+.trend-big b{font-size:2.6rem;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.trend-big span,.trend-mid span{color:var(--mut);font-weight:600}
+.trend-mid{margin:2px 0 10px}
+.trend-mid b{font-size:1.5rem;font-weight:800;color:var(--acc-tx);font-variant-numeric:tabular-nums}
+.trend-chart{padding-bottom:12px}
+.trend-chart>.cap{margin:0 0 4px}
+
+/* Training week bubble on the workout page */
+.week-bubble{display:block;padding:18px 20px 10px}
+.week-bubble .trend-head b{font-size:1.5rem;color:var(--ink)}
+.week-bubble .cols{--colh:96px;margin-bottom:30px}
+.week-bubble .col.empty .col-dash{opacity:.5}
+.week-bubble>.cap{margin:0;font-size:.74rem}

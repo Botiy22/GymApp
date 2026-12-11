@@ -1,5 +1,17 @@
 # Release versions
 
+## 2.63.0 — 2026-12-11 (build 20261211.1)
+
+Owner: take the "bubble" look of the Noshbun screenshots (clean overall, the diagrams), keep Reppsy's own colours.
+
+New `css/bubbles.css` (loaded last; in `index.html`, `sw.js` CORE and the stale-shell loader): borderless soft cards (24 px radius, gentle shadow), quieter segmented controls with a raised pill, all built on the theme variables so dark, deep, plain, light and custom accent hues keep their palette.
+
+Food page: `calorieBubble()` replaces the dial on the food tab (the profile keeps its clock): big eaten number, "/ goal kcal", "N left / N over" in the fuel colour, progress bar, three tinted macro bubbles (protein = accent, carbs = secondary, fat = warm yellow) with a mini bar and "N left of goal g". Diary rows sit in one bubble list with hairline separators. `weekAverageCard()` under the diary: 7-day average with mini columns; tapping opens `shFoodTrends()` with 7/30/90 days, previous/next period, average kcal and protein, and `Charts.columns()` (value labels, dashed goal line, today outlined, "–" for unlogged days). The average counts only logged days and excludes today (`foodTrend()`).
+
+Workout page: `weekTrainingCard()` replaces the one-line "this week" counter: workouts / weekly goal and sets per day as columns.
+
+Tests: new `tests/test_bubble_trends.py` (averages, empty days, 7/30/90, previous period, layout at 320/390 px, training week); `test_clock_motion` checks the food progress bar and the profile clock separately.
+
 ## 2.62.0 — 2026-12-09 (build 20261209.2)
 
 Owner: exercises everywhere should be two per row (the routine sheet was still one per row); check the recipes and fix weak explanations; some drawings are buggy (bar through the leg, three arms) and the work is not finished until they are right; suggested agent teams.

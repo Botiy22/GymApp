@@ -11,6 +11,7 @@ const CORE = [
   "js/swim-training.js",
   "js/routine-kinds.js",
   "css/swim-training.css",
+  "css/bubbles.css",
   "data/dessert-recipes.js",
   "data/recipe-methods.js",
   "data/recipe-fixes.js",
